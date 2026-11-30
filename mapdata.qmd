@@ -1,0 +1,49 @@
+---
+title: "Interactive Maps"
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+
+
+library(tidyverse)
+library(rvest)
+library(polite)
+library(janitor)
+library(readr)
+library(dplyr)
+
+# check that scraping is allowed (Step 0)
+robotstxt::paths_allowed("https://mhanational.org/the-state-of-mental-health-in-america-2025/data-rankings/access-to-care/")
+
+# Step 1: read_html()
+data <- read_html("https://mhanational.org/the-state-of-mental-health-in-america-2025/data-rankings/access-to-care/")
+
+# 2: html_nodes()
+tables <- html_nodes(data, css = "table") 
+tables 
+
+# 3: html_table()
+html_table(tables, header = TRUE, fill = TRUE)    
+mhdata <- html_table(tables, header = TRUE, fill = TRUE)[[1]] 
+
+write.csv(mhdata, "mhdata.csv")
+
+mhdata1 <- read_csv("mhdata.csv")
+
+mhdata_fin <- mhdata1 |>
+  mutate(rank = case_when(
+    `...1` >= 39 ~ "Poor",
+    `...1` >= 26 ~ "Okay",
+    `...1` >= 13 ~ "Good",
+    .default = "Excellent"
+  ))
+
+suicide <- read_csv("Suicide Mortality by State.csv")
+```
+
+

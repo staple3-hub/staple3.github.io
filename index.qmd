@@ -1,11 +1,14 @@
 ---
-title: "staple3.github.io"
+title: "Allison Staples"
+image: media/headshot.jpg
+about:
+  template: jolla
+  links:
+    - text: GitHub
+      href: https://github.com/staple3-hub
+      target: _blank 
+    - text: Email
+      href: mailto:staple3@stolaf.edu
 ---
 
-This is a Quarto website.
-
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
-
-```{r}
-1 + 1
-```
+Hi! My name is Allison Staples, (or Ali for short!) and I am a junior psychology and statistics major at St. Olaf College.

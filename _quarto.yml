@@ -3,20 +3,20 @@ project:
   output-dir: docs
 
 website:
-  title: "staple3.github.io"
+  title: "Allison Staples"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - textanalysis.qmd
+      - mapdata.qmd
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
-    css: styles.css
+    theme: brite
+    css: bootstrap.min.css
     toc: true
+    page-layout: full
 
 editor: visual
 
