@@ -160,7 +160,6 @@ commontags1
 However, what about the genre classification that Genius gives each song? The following plot shows the proportion of rock and pop songs between Olivia's three albums. Her second album is a clear outlier from her first and third! But while Olivia got to rock out in her GUTS "era," she went back to her pop princess roots for her third studio album. "My Way" is the *one* rock song in Olivia's most recent album!
 
 ```{r, echo = FALSE}
-
 #| warning: FALSE
 #| message: FALSE
 #| fig-alt: "This is a segmented bar chart. On the x-axis is album, and on the y-axis is proportion of pop and rock songs. The x-axis has 3 levels, including the albums SOUR, GUTS, and you seem pretty sad for a girl so in love (YOUSEEMSAD), all by Olivia Rodrigo, in order of release date. This chart shows us that Oliva Rodrigo's first album, SOUR, contained about 25% rock songs, and the rest were pop. In contrast, her second album, GUTS, contained around 70% rock songs, and the rest pop, However, her third and most recent album only had a single rock song, and was over 90% pop."
