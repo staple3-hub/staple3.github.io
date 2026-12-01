@@ -102,7 +102,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./mapdata.html"> 
-<span class="menu-text">Interactive Maps</span></a>
+<span class="menu-text">Maps</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -122,14 +122,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#guts-are-sour-when-youre-sad-and-in-love-a-text-analysis-of-olivia-rodrigos-existing-albums" id="toc-guts-are-sour-when-youre-sad-and-in-love-a-text-analysis-of-olivia-rodrigos-existing-albums" class="nav-link active" data-scroll-target="#guts-are-sour-when-youre-sad-and-in-love-a-text-analysis-of-olivia-rodrigos-existing-albums">Guts Are Sour When You’re Sad and in Love!: A Text Analysis of Olivia Rodrigo’s Existing Albums</a>
   <ul class="collapse">
-  <li><a href="#by-allison-staples" id="toc-by-allison-staples" class="nav-link" data-scroll-target="#by-allison-staples">By Allison Staples</a>
-  <ul class="collapse">
+  <li><a href="#by-allison-staples" id="toc-by-allison-staples" class="nav-link" data-scroll-target="#by-allison-staples">By Allison Staples</a></li>
   <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#genres-and-tags" id="toc-genres-and-tags" class="nav-link" data-scroll-target="#genres-and-tags">Genres and Tags</a></li>
   <li><a href="#common-words" id="toc-common-words" class="nav-link" data-scroll-target="#common-words">Common Words</a></li>
   <li><a href="#sentiment" id="toc-sentiment" class="nav-link" data-scroll-target="#sentiment">Sentiment</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
-  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -156,31 +154,529 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="guts-are-sour-when-youre-sad-and-in-love-a-text-analysis-of-olivia-rodrigos-existing-albums" class="level1">
-<h1>Guts Are Sour When You’re Sad and in Love!: A Text Analysis of Olivia Rodrigo’s Existing Albums</h1>
-<section id="by-allison-staples" class="level2">
-<h2 class="anchored" data-anchor-id="by-allison-staples">By Allison Staples</h2>
+<section id="guts-are-sour-when-youre-sad-and-in-love-a-text-analysis-of-olivia-rodrigos-existing-albums" class="level2">
+<h2 class="anchored" data-anchor-id="guts-are-sour-when-youre-sad-and-in-love-a-text-analysis-of-olivia-rodrigos-existing-albums">Guts Are Sour When You’re Sad and in Love!: A Text Analysis of Olivia Rodrigo’s Existing Albums</h2>
+<section id="by-allison-staples" class="level3">
+<h3 class="anchored" data-anchor-id="by-allison-staples">By Allison Staples</h3>
+</section>
 <section id="introduction" class="level3">
 <h3 class="anchored" data-anchor-id="introduction">Introduction</h3>
 <p>As of 2026, Olivia has released three stellar full-length albums, including “SOUR” in 2021, “GUTS” in 2023, and “you seem pretty sad for a girl so in love” (YOUSEEMSAD, abbreviated in this article) in 2026. Each album (excluding deluxe versions) includes more songs than the last, going from 11 songs in “SOUR,” to 12 in “GUTS,” to 13 tracks in YOUSEEMSAD! Her albums paint a picture of heartbreak, jealousy, anger, and acceptance. In this analysis, we will first examine the defining genres and tags of her music, and then delve deeper, analyzing the common themes in her lyrics, and how they have changed over the course of her music career.</p>
 <p><em>All data scraped from the website Genius using the lyricsr package.</em></p>
 <p>First, let’s take a look at when each album released singles. The following table shows all of the release dates from each album! As you can see, her most recent album only contained two lead singles prior to the full release of the album, while her first two albums had three lead singles!</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 10 × 2
-# Groups:   album [3]
-   album                                     release_date1
-   &lt;chr&gt;                                     &lt;chr&gt;        
- 1 SOUR                                      01-08-2021   
- 2 SOUR                                      04-01-2021   
- 3 SOUR                                      05-14-2021   
- 4 SOUR                                      05-21-2021   
- 5 GUTS                                      06-30-2023   
- 6 GUTS                                      09-08-2023   
- 7 GUTS                                      08-11-2023   
- 8 you seem pretty sad for a girl so in love 05-22-2026   
- 9 you seem pretty sad for a girl so in love 04-17-2026   
-10 you seem pretty sad for a girl so in love 06-12-2026   </code></pre>
+<div class="cell-output-display">
+<div id="vzvzgdvecg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vzvzgdvecg table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#vzvzgdvecg thead, #vzvzgdvecg tbody, #vzvzgdvecg tfoot, #vzvzgdvecg tr, #vzvzgdvecg td, #vzvzgdvecg th {
+  border-style: none;
+}
+
+#vzvzgdvecg p {
+  margin: 0;
+  padding: 0;
+}
+
+#vzvzgdvecg .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#vzvzgdvecg .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#vzvzgdvecg .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#vzvzgdvecg .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#vzvzgdvecg .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#vzvzgdvecg .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#vzvzgdvecg .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#vzvzgdvecg .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#vzvzgdvecg .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#vzvzgdvecg .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#vzvzgdvecg .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#vzvzgdvecg .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#vzvzgdvecg .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#vzvzgdvecg .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#vzvzgdvecg .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vzvzgdvecg .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#vzvzgdvecg .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#vzvzgdvecg .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#vzvzgdvecg .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vzvzgdvecg .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#vzvzgdvecg .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vzvzgdvecg .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#vzvzgdvecg .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vzvzgdvecg .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vzvzgdvecg .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vzvzgdvecg .gt_left {
+  text-align: left;
+}
+
+#vzvzgdvecg .gt_center {
+  text-align: center;
+}
+
+#vzvzgdvecg .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#vzvzgdvecg .gt_font_normal {
+  font-weight: normal;
+}
+
+#vzvzgdvecg .gt_font_bold {
+  font-weight: bold;
+}
+
+#vzvzgdvecg .gt_font_italic {
+  font-style: italic;
+}
+
+#vzvzgdvecg .gt_super {
+  font-size: 65%;
+}
+
+#vzvzgdvecg .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#vzvzgdvecg .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#vzvzgdvecg .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#vzvzgdvecg .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#vzvzgdvecg .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#vzvzgdvecg .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#vzvzgdvecg .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#vzvzgdvecg .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#vzvzgdvecg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Release-Date" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Release Date</th>
+<th id="type" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">type</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="gt_group_heading_row odd">
+<th colspan="2" id="SOUR" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">SOUR</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_right" headers="SOUR  Release-Date">2021-01-08</td>
+<td class="gt_row gt_left" headers="SOUR  type">single</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="SOUR  Release-Date">2021-04-01</td>
+<td class="gt_row gt_left" headers="SOUR  type">single</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="SOUR  Release-Date">2021-05-14</td>
+<td class="gt_row gt_left" headers="SOUR  type">single</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="SOUR  Release-Date">2021-05-21</td>
+<td class="gt_row gt_left" headers="SOUR  type">album</td>
+</tr>
+<tr class="gt_group_heading_row even">
+<th colspan="2" id="GUTS" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">GUTS</th>
+</tr>
+<tr class="gt_row_group_first odd">
+<td class="gt_row gt_right" headers="GUTS  Release-Date">2023-06-30</td>
+<td class="gt_row gt_left" headers="GUTS  type">single</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="GUTS  Release-Date">2023-08-11</td>
+<td class="gt_row gt_left" headers="GUTS  type">single</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="GUTS  Release-Date">2023-09-08</td>
+<td class="gt_row gt_left" headers="GUTS  type">album</td>
+</tr>
+<tr class="gt_group_heading_row even">
+<th colspan="2" id="you-seem-pretty-sad-for-a-girl-so-in-love" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">you seem pretty sad for a girl so in love</th>
+</tr>
+<tr class="gt_row_group_first odd">
+<td class="gt_row gt_right" headers="you-seem-pretty-sad-for-a-girl-so-in-love  Release-Date">2026-04-17</td>
+<td class="gt_row gt_left" headers="you-seem-pretty-sad-for-a-girl-so-in-love  type">single</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="you-seem-pretty-sad-for-a-girl-so-in-love  Release-Date">2026-05-22</td>
+<td class="gt_row gt_left" headers="you-seem-pretty-sad-for-a-girl-so-in-love  type">single</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="you-seem-pretty-sad-for-a-girl-so-in-love  Release-Date">2026-06-12</td>
+<td class="gt_row gt_left" headers="you-seem-pretty-sad-for-a-girl-so-in-love  type">album</td>
+</tr>
+</tbody>
+</table>
+
+</div>
 </div>
 </div>
 </section>
@@ -189,13 +685,479 @@ ul.task-list li input[type="checkbox"] {
 <p>A helpful feature of the Genius website is that each song is given a number of tags! The following table shows the most common words used in the tags throughout Olivia’s discography. Clearly, her music is most aligned with tags that have to do with pop music, however, she still has quite a few tags involving rock music! While some might see Olivia as a glittery purple popstar, she’s got some grit to her sound as well.</p>
 <p><em>Common Tags</em></p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>                           [,1]
-Number of Pop Tags          204
-Number of Rock Tags         122
-Number of Alternative Tags   90
-Number of Folk Tags          38
-Number of Electric Tags       9</code></pre>
+<div class="cell-output-display">
+<div id="ssohbvgapm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ssohbvgapm table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ssohbvgapm thead, #ssohbvgapm tbody, #ssohbvgapm tfoot, #ssohbvgapm tr, #ssohbvgapm td, #ssohbvgapm th {
+  border-style: none;
+}
+
+#ssohbvgapm p {
+  margin: 0;
+  padding: 0;
+}
+
+#ssohbvgapm .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ssohbvgapm .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ssohbvgapm .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ssohbvgapm .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ssohbvgapm .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ssohbvgapm .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ssohbvgapm .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ssohbvgapm .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ssohbvgapm .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ssohbvgapm .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ssohbvgapm .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ssohbvgapm .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ssohbvgapm .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ssohbvgapm .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ssohbvgapm .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ssohbvgapm .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ssohbvgapm .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ssohbvgapm .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ssohbvgapm .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ssohbvgapm .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ssohbvgapm .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ssohbvgapm .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ssohbvgapm .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ssohbvgapm .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ssohbvgapm .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ssohbvgapm .gt_left {
+  text-align: left;
+}
+
+#ssohbvgapm .gt_center {
+  text-align: center;
+}
+
+#ssohbvgapm .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ssohbvgapm .gt_font_normal {
+  font-weight: normal;
+}
+
+#ssohbvgapm .gt_font_bold {
+  font-weight: bold;
+}
+
+#ssohbvgapm .gt_font_italic {
+  font-style: italic;
+}
+
+#ssohbvgapm .gt_super {
+  font-size: 65%;
+}
+
+#ssohbvgapm .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ssohbvgapm .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ssohbvgapm .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ssohbvgapm .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ssohbvgapm .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ssohbvgapm .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ssohbvgapm .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ssohbvgapm .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ssohbvgapm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Number-of-Pop-Tags" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Number of Pop Tags</th>
+<th id="Number-of-Rock-Tags" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Number of Rock Tags</th>
+<th id="Number-of-Alternative-Tags" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Number of Alternative Tags</th>
+<th id="Number-of-Folk-Tags" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Number of Folk Tags</th>
+<th id="Number-of-Electric-Tags" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Number of Electric Tags</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="Number-of-Pop-Tags">204</td>
+<td class="gt_row gt_right" headers="Number-of-Rock-Tags">122</td>
+<td class="gt_row gt_right" headers="Number-of-Alternative-Tags">90</td>
+<td class="gt_row gt_right" headers="Number-of-Folk-Tags">38</td>
+<td class="gt_row gt_right" headers="Number-of-Electric-Tags">9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
 </div>
 </div>
 <p>However, what about the genre classification that Genius gives each song? The following plot shows the proportion of rock and pop songs between Olivia’s three albums. Her second album is a clear outlier from her first and third! But while Olivia got to rock out in her GUTS “era,” she went back to her pop princess roots for her third studio album. “My Way” is the <em>one</em> rock song in Olivia’s most recent album!</p>
@@ -215,17 +1177,483 @@ Number of Electric Tags       9</code></pre>
 <p>Well, maybe not words quite yet… The following table shows the most common vocalizing “words” present in Olivia Rodrigo’s lyrics. As we can see, she loves to sing “AH!” almost as much as she likes to sing about love!</p>
 <p><em>Vocalizing</em></p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 7 × 2
-  word      n
-  &lt;chr&gt; &lt;int&gt;
-1 ah      100
-2 ooh      40
-3 la       24
-4 ha       15
-5 huh       2
-6 ugh       1
-7 uh        1</code></pre>
+<div class="cell-output-display">
+<div id="xawqcbfrrf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xawqcbfrrf table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#xawqcbfrrf thead, #xawqcbfrrf tbody, #xawqcbfrrf tfoot, #xawqcbfrrf tr, #xawqcbfrrf td, #xawqcbfrrf th {
+  border-style: none;
+}
+
+#xawqcbfrrf p {
+  margin: 0;
+  padding: 0;
+}
+
+#xawqcbfrrf .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#xawqcbfrrf .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#xawqcbfrrf .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#xawqcbfrrf .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#xawqcbfrrf .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#xawqcbfrrf .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#xawqcbfrrf .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#xawqcbfrrf .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#xawqcbfrrf .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#xawqcbfrrf .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#xawqcbfrrf .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#xawqcbfrrf .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#xawqcbfrrf .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#xawqcbfrrf .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#xawqcbfrrf .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xawqcbfrrf .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#xawqcbfrrf .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#xawqcbfrrf .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#xawqcbfrrf .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xawqcbfrrf .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#xawqcbfrrf .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xawqcbfrrf .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#xawqcbfrrf .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xawqcbfrrf .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xawqcbfrrf .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xawqcbfrrf .gt_left {
+  text-align: left;
+}
+
+#xawqcbfrrf .gt_center {
+  text-align: center;
+}
+
+#xawqcbfrrf .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#xawqcbfrrf .gt_font_normal {
+  font-weight: normal;
+}
+
+#xawqcbfrrf .gt_font_bold {
+  font-weight: bold;
+}
+
+#xawqcbfrrf .gt_font_italic {
+  font-style: italic;
+}
+
+#xawqcbfrrf .gt_super {
+  font-size: 65%;
+}
+
+#xawqcbfrrf .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#xawqcbfrrf .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#xawqcbfrrf .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#xawqcbfrrf .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#xawqcbfrrf .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#xawqcbfrrf .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#xawqcbfrrf .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#xawqcbfrrf .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#xawqcbfrrf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="ah" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">ah</th>
+<th id="ooh" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">ooh</th>
+<th id="la" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">la</th>
+<th id="ha" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">ha</th>
+<th id="huh" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">huh</th>
+<th id="ugh" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">ugh</th>
+<th id="uh" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">uh</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="ah">100</td>
+<td class="gt_row gt_right" headers="ooh">40</td>
+<td class="gt_row gt_right" headers="la">24</td>
+<td class="gt_row gt_right" headers="ha">15</td>
+<td class="gt_row gt_right" headers="huh">2</td>
+<td class="gt_row gt_right" headers="ugh">1</td>
+<td class="gt_row gt_right" headers="uh">1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
 </div>
 </div>
 <p>But what <em>actual</em> words does Olivia like to sing… The following plot shows the ten most common words in each album… and the <em>one</em> word that’s in the top ten for each album is…drumroll please…LOVE!! Honorable mentions include “feel,” which is on the list for GUTS and YOUSEEMSAD, and “god,” which is on the list for both SOUR and GUTS.</p>
@@ -284,7 +1712,6 @@ Number of Electric Tags       9</code></pre>
 <p>Through analysis of the data provided by Genius, we can conclude that Olivia Rodrigo is mainly a pop artist with a couple solid rock hits. Her music has a distinct theme of love, relationships, and feelings. Teenage girls everywhere can certainly emphasize with her gritty, sorrowful, and honest music.</p>
 
 
-</section>
 </section>
 </section>
 

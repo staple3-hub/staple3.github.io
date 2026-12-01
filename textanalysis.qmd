@@ -1,9 +1,12 @@
 ---
 title: "Text Analysis"
+editor_options: 
+  chunk_output_type: console
 ---
-# Guts Are Sour When You're Sad and in Love!: A Text Analysis of Olivia Rodrigo's Existing Albums
 
-## By Allison Staples
+## Guts Are Sour When You're Sad and in Love!: A Text Analysis of Olivia Rodrigo's Existing Albums
+
+### By Allison Staples
 
 ```{r}
 #| warning: FALSE
@@ -24,6 +27,7 @@ library(lyricsr)
 library(ggplot2)
 library(readr)
 library(scales)
+library(gt)
 
 
 smart_stopwords <- get_stopwords(source = "smart")
@@ -34,7 +38,7 @@ bing_sentiments <- get_sentiments(lexicon = "bing")
 
 ### Introduction
 
-As of 2026, Olivia has released three stellar full-length albums, including "SOUR" in 2021, "GUTS" in 2023, and "you seem pretty sad for a girl so in love" (YOUSEEMSAD, abbreviated in this article) in 2026. Each album (excluding deluxe versions) includes more songs than the last, going from 11 songs in "SOUR," to 12 in "GUTS," to 13 tracks in YOUSEEMSAD! Her albums paint a picture of heartbreak, jealousy, anger, and acceptance. In this analysis, we will first examine the defining genres and tags of her music, and then delve deeper, analyzing the common themes in her lyrics, and how they have changed over the course of her music career. 
+As of 2026, Olivia has released three stellar full-length albums, including "SOUR" in 2021, "GUTS" in 2023, and "you seem pretty sad for a girl so in love" (YOUSEEMSAD, abbreviated in this article) in 2026. Each album (excluding deluxe versions) includes more songs than the last, going from 11 songs in "SOUR," to 12 in "GUTS," to 13 tracks in YOUSEEMSAD! Her albums paint a picture of heartbreak, jealousy, anger, and acceptance. In this analysis, we will first examine the defining genres and tags of her music, and then delve deeper, analyzing the common themes in her lyrics, and how they have changed over the course of her music career.
 
 *All data scraped from the website Genius using the lyricsr package.*
 
@@ -110,9 +114,14 @@ songs_olivia1 <- songs_olivia|>
 
 songs_olivia1 |>
   group_by(album) |>
+  mutate(release_date1 = mdy(release_date1))|>
   distinct(release_date1) |>
+  arrange(release_date1) |>
+  mutate(type = ifelse(release_date1 %in% c("2021-05-21", "2023-09-08", "2026-06-12"), "album", "single"))|>
   arrange(fct_relevel(album, "SOUR", "GUTS", "you seem pretty sad for a girl so in love")) |>
-  print()
+  rename(`Release Date` = release_date1) |>
+  gt()
+  
 
 #+1 string function, +1 regular expression
 
@@ -121,10 +130,10 @@ songs_olivia1 |>
 
 ### Genres and Tags
 
-A helpful feature of the Genius website is that each song is given a number of tags! The following table shows the most common words used in the tags throughout Olivia's discography. Clearly, her music is most aligned with tags that have to do with pop music, however, she still has quite a few tags involving rock music! While some might see Olivia as a glittery purple popstar, she's got some grit to her sound as well. 
-
+A helpful feature of the Genius website is that each song is given a number of tags! The following table shows the most common words used in the tags throughout Olivia's discography. Clearly, her music is most aligned with tags that have to do with pop music, however, she still has quite a few tags involving rock music! While some might see Olivia as a glittery purple popstar, she's got some grit to her sound as well.
 
 *Common Tags*
+
 ```{r}
 #| warning: FALSE
 #| message: FALSE
@@ -147,9 +156,9 @@ commontags <- songs_olivia1 |>
             "Number of Electric Tags" = sum(num_elec)
             )
 
-commontags1 <- t(commontags) 
 
-commontags1
+commontags |>
+  gt()
 
 #+1 string function
 
@@ -188,15 +197,15 @@ songs_olivia2 |>
 
 #In this code chunk, I created a simple bar graph showing the proportion of rock vs pop songs for each album, ordered by oldest to newest album. Alt text is included for this plot (use HTML viewer). 
 ```
-But now it's time to dive into the lyrics!! More specifically, the *words* in the lyrics. 
 
+But now it's time to dive into the lyrics!! More specifically, the *words* in the lyrics.
 
 ### Common Words
 
 Well, maybe not words quite yet... The following table shows the most common vocalizing "words" present in Olivia Rodrigo's lyrics. As we can see, she loves to sing "AH!" almost as much as she likes to sing about love!
 
-
 *Vocalizing*
+
 ```{r}
 #| warning: FALSE
 #| message: FALSE
@@ -206,7 +215,9 @@ Well, maybe not words quite yet... The following table shows the most common voc
 songs_olivia3 |>
   filter(str_detect(word, "(^.h$)|(^..h$)|(^.a$)")) |>
   count(word) |>
-  arrange(desc(n))
+  arrange(desc(n)) |>
+  pivot_wider(names_from = word, values_from = n) |>
+  gt()
 
 #+1 string function
 
@@ -216,9 +227,9 @@ songs_olivia3 |>
 
 ```
 
-But what *actual* words does Olivia like to sing... The following plot shows the ten most common words in each album... and the *one* word that's in the top ten for each album is...drumroll please...LOVE!! Honorable mentions include "feel," which is on the list for GUTS and YOUSEEMSAD, and "god," which is on the list for both SOUR and GUTS. 
+But what *actual* words does Olivia like to sing... The following plot shows the ten most common words in each album... and the *one* word that's in the top ten for each album is...drumroll please...LOVE!! Honorable mentions include "feel," which is on the list for GUTS and YOUSEEMSAD, and "god," which is on the list for both SOUR and GUTS.
 
-This lists do all contain a common theme, however, and it is that of emotions! Olivia's music mainly has to do with the complex feelings she has around love, self-image, and heartbreak. 
+This lists do all contain a common theme, however, and it is that of emotions! Olivia's music mainly has to do with the complex feelings she has around love, self-image, and heartbreak.
 
 Let's find out if those feelings are positive or negative...
 
@@ -256,12 +267,12 @@ songs_olivia1 |>
 #In this code, I created a faceted, flipped bar plot that shows the 10 most common words in each album. 
 ```
 
+### Sentiment
 
-### Sentiment 
-
-Most words, believe it or not, can be classifed into either "positive" or "negative." The following word cloud shows the most common positive words from Olivia's discography. 
+Most words, believe it or not, can be classifed into either "positive" or "negative." The following word cloud shows the most common positive words from Olivia's discography.
 
 *Positive WordCloud*
+
 ```{r, fig.dim = c(5, 3)}
 #| warning: FALSE
 #| message: FALSE
@@ -293,6 +304,7 @@ As we can see, "love" and "good" are pretty high up there. Some interesting word
 Let's take a look at the wordcloud for the most common negative words!
 
 *Negative WordCloud*
+
 ```{r, fig.dim = c(5, 3)}
 #| warning: FALSE
 #| message: FALSE
@@ -320,7 +332,7 @@ wordcloud(
 #This code creates the wordcloud with our new dataset of negative sentiment words. 
 ```
 
-Lots of curse words in this one... sorry... But as we can see, "unraveled" is the most prevalent negative word, with "wrong" and "hard" coming close behind. This one also contains many negative *emotions,* like jealousy, crazy, sick, doubt, and insane. 
+Lots of curse words in this one... sorry... But as we can see, "unraveled" is the most prevalent negative word, with "wrong" and "hard" coming close behind. This one also contains many negative *emotions,* like jealousy, crazy, sick, doubt, and insane.
 
 However, what if we could visualize the net sentiment for a single song? By counting the amount of positive and negative words in each song, and then finding the difference, we can visualize the distribution of net sentiment across songs in each album! Check it out!
 
@@ -363,10 +375,8 @@ songs_olivia1 |>
 #This code joins the songs dataset with another dataset assessing sentiment of each word. It then pivots the dataset to be wider and include positive and negative as their own columns. Then, it creates a new variable that assesses net sentiment score for each song (positive - negative). Finally, it is all piped into a faceted bar plot showing the sentiment trajectory over all three albums. 
 ```
 
-This plot shows us that perhaps our negative wordcloud had a lot more words to pick from... It is very interesting though to see how her albums have somewhat of a flow to them when it comes to their average sentiment! 
+This plot shows us that perhaps our negative wordcloud had a lot more words to pick from... It is very interesting though to see how her albums have somewhat of a flow to them when it comes to their average sentiment!
 
 ### Conclusion
 
-Through analysis of the data provided by Genius, we can conclude that Olivia Rodrigo is mainly a pop artist with a couple solid rock hits. Her music has a distinct theme of love, relationships, and feelings. Teenage girls everywhere can certainly emphasize with her gritty, sorrowful, and honest music. 
-
-
+Through analysis of the data provided by Genius, we can conclude that Olivia Rodrigo is mainly a pop artist with a couple solid rock hits. Her music has a distinct theme of love, relationships, and feelings. Teenage girls everywhere can certainly emphasize with her gritty, sorrowful, and honest music.

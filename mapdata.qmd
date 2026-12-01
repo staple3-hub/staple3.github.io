@@ -1,5 +1,5 @@
 ---
-title: "Interactive Maps"
+title: "Maps"
 editor_options: 
   chunk_output_type: console
 ---
@@ -8,14 +8,23 @@ editor_options:
 #| warning: FALSE
 #| message: FALSE
 #| echo: FALSE
+#| include: FALSE
 
-
+# loading in necessary packages
 library(tidyverse)
 library(rvest)
 library(polite)
 library(janitor)
 library(readr)
 library(dplyr)
+library(maps)
+library(sf)
+library(htmltools)
+library(glue)
+library(leaflet)
+library(viridis)
+
+# scraping table data on mental health care access
 
 # check that scraping is allowed (Step 0)
 robotstxt::paths_allowed("https://mhanational.org/the-state-of-mental-health-in-america-2025/data-rankings/access-to-care/")
@@ -25,25 +34,249 @@ data <- read_html("https://mhanational.org/the-state-of-mental-health-in-america
 
 # 2: html_nodes()
 tables <- html_nodes(data, css = "table") 
-tables 
 
 # 3: html_table()
 html_table(tables, header = TRUE, fill = TRUE)    
 mhdata <- html_table(tables, header = TRUE, fill = TRUE)[[1]] 
 
+# making csv of table data
 write.csv(mhdata, "mhdata.csv")
 
 mhdata1 <- read_csv("mhdata.csv")
 
+# adding categories determined by original article
 mhdata_fin <- mhdata1 |>
   mutate(rank = case_when(
     `...1` >= 39 ~ "Poor",
     `...1` >= 26 ~ "Okay",
     `...1` >= 13 ~ "Good",
     .default = "Excellent"
-  ))
+  ))|>
+  rename(number = `...1`)|>
+  select(rank, State, number)
 
+# reading in csv with suicide data
 suicide <- read_csv("Suicide Mortality by State.csv")
+suicide <- suicide |>
+  filter(YEAR == "2024")|>
+  select(Location, `Death Rate`)|>
+  rename(state = Location, death_rate = `Death Rate`)
 ```
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+
+# reading in geometry data on states
+states_sf <- 
+  read_sf(
+    "https://rstudio.github.io/leaflet/json/us-states.geojson"
+  ) |>
+  select(name, geometry)
+
+# changing state names to lowercase and removing spaces to make data easier to combine
+states_sf <- states_sf |>
+  mutate(name = str_to_lower(name),
+         name = str_replace_all(name, " ", ""))
+
+mhdata_fin <- mhdata_fin |>
+  mutate(State = str_to_lower(str_squish(State)),
+         State = str_replace_all(State, " ", ""))
+
+suicide <- suicide |>
+  mutate(state = str_to_lower(str_squish(state)),
+         state = str_replace_all(state, " ", ""))
+```
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+
+# combining scraped and loaded in data with state geometry data, and removing states not part of the original 48
+mhdata_sf <- states_sf |>
+  left_join(mhdata_fin, by = c("name" = "State")) |>
+  filter(!(name %in% c("alaska", "hawaii", "puertorico")))
+
+suicide_sf <- states_sf |>
+  left_join(suicide, by = c("name" = "state")) |>
+  filter(!(name %in% c("alaska", "hawaii", "puertorico")))
+```
+
+# Mental Health in the United States
+
+The following plots show how different states compare on suicide mortality rate in 2024, and then how different states compare on how accessible mental health support is in 2025. It is interesting to see how the two types plots compare on how prevalent suicide is combined with the lack of mental health support in certain states. 
+
+## Data Sources
+
+The first dataset used can be found as a downloadable csv from the CDC, and shows the suicide mortality rates (number of suicide deaths per 100,000 people) for each state in 2024. You can find the data and more information here: 
+
+https://www.cdc.gov/nchs/state-stats/deaths/suicide.html
+
+The second dataset used comes from Mental Health America, and ranks each state in order of how accessible their mental health support was in 2025. Mental Health American then divides the ranked states into four equally sized groups, from best mental health support to worst mental health support. Table of ranked states was scraped and then grouped according to the site's guidelines. More information can be found here:
+
+https://mhanational.org/the-state-of-mental-health-in-america-2025/data-rankings/access-to-care/
+
+### Suicide Rate
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+
+# creating static numeric plot using geom_sf
+suicide_sf |>
+  ggplot(aes(fill = death_rate)) +
+    geom_sf() +
+    labs(fill = "Suicide Rate", title = "2024 Suicide Mortality Rate in Each State", caption = "https://www.cdc.gov/nchs/state-stats/deaths/suicide.html")+
+  scale_fill_viridis()
+```
+
+To see the exact suicide mortality rate per 100,000 people, use the interactive map below and hover over each state. 
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+
+# create labels to be used in interactive plot
+suicide_sf <- suicide_sf |>
+  mutate(labels = str_c(name, ": ", death_rate, " Deaths by suicide per 100,000 total population in 2024"))
+
+# applying labels to html
+labels <- lapply(suicide_sf$labels, HTML)
+
+# creating color palette for different values of variable
+pal <- colorNumeric(
+  palette = "YlOrRd", 
+  domain = suicide_sf$death_rate
+)
+
+#using leaflet to create interactive numeric plot
+leaflet(suicide_sf) |>
+  setView(-96, 37.8, 4) |>
+  addTiles() |>
+  addPolygons(
+    weight = 2,
+    color = "black",
+    opacity = 1,
+    fillColor = ~ pal(suicide_sf$death_rate),
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE
+    ),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto"
+    )
+  ) 
+```
+
+From these plots, we can see that Wyoming, Montana, and New Mexico had the highest suicide rates in the United States in 2024. 
+
+### Mental Health Support Access
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+
+# create static categorical plot using geom_sf
+mhdata_sf |>
+  ggplot(aes(fill = rank)) +
+    geom_sf() +
+    labs(
+      fill = "Rank", 
+      title = "Access to Mental Health Support Ranking 2025", 
+      caption = "https://mhanational.org/the-state-of-mental-health-in-america-2025/data-rankings/access-to-care/")+
+    theme_void() +  
+    scale_fill_manual(values = c("green", "yellow", "orange", "red"))
+```
+
+To see state names and each state's numeric rating, along with their rank, use the interactive map below.  
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+
+# create labels to be used in interactive plot
+mhdata_sf <- mhdata_sf |>
+  mutate(labels = str_c(name, ": ", number, " in Mental Health Support", ", ", rank))
+
+# applying labels to html
+labels <- lapply(mhdata_sf$labels, HTML)
+
+# assigning colors to different levels of variable 
+levels(mhdata_sf$rank)
+factpal <- colorFactor(
+  c("green", "yellow", "orange", "red"),
+  domain = NULL,
+  levels = levels(mhdata_sf$rank))
+
+#using leaflet to create interactive categorical plot
+leaflet(mhdata_sf) |>
+  setView(-96, 37.8, 4) |>
+  addTiles() |>
+  addPolygons(
+    weight = 2,
+    color = "black",
+    opacity = 1,
+    fillColor = ~ factpal(mhdata_sf$rank),
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto")
+    ) |>
+    addLegend(
+      pal = factpal, 
+      values = ~mhdata_sf$rank, 
+      opacity = 0.7, 
+      title = NULL, 
+      position = "bottomright"
+    )
+```
+
+These plots show that most states with excellent access to mental health care are on the East coast, and most states with poor access to mental health care are in the South. In addition, we can see that Wyoming is ranked #43 in mental health care, and also has the highest suicide rates. While the suicide mortality rate plots and the mental health care plots don't line up exactly (ex. not all states with poor mental health care have the highest suicide rates), a few states stand out as having *both* high suicide rates and poor mental health care, such as Wyoming, Idaho, Nevada, and South Dakota. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
