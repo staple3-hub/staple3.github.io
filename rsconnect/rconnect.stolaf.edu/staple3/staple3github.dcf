@@ -6,7 +6,7 @@ server: rconnect.stolaf.edu
 hostUrl: https://rconnect.stolaf.edu/__api__
 appId: 1553
 appGuid: 1f3f8a96-5961-4cdd-acb9-a61682f79bac
-bundleId: 4843
+bundleId: 4845
 url: https://rconnect.stolaf.edu/content/1f3f8a96-5961-4cdd-acb9-a61682f79bac/
 version: 1
 asMultiple: FALSE
